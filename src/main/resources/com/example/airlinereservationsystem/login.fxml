@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<GridPane fx:controller="com.example.airlinereservationsystem.controllers.LoginController"
+          xmlns:fx="http://javafx.com/fxml" hgap="10" vgap="10" alignment="CENTER">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Database URL:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <TextField fx:id="dbUrlField" promptText="jdbc:postgresql://localhost:5432/airline_reservation" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+    <Label text="DB User:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <TextField fx:id="userField" promptText="db user" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+    <Label text="DB Password:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    <PasswordField fx:id="passwordField" promptText="password" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+    <Button fx:id="connectButton" text="Connect" onAction="#onConnect" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+    <ProgressIndicator fx:id="progressIndicator" visible="false" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+
+    <Label fx:id="statusLabel" text="" GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+</GridPane>

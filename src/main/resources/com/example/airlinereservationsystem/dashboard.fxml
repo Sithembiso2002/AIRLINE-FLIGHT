@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.effect.DropShadow?>
+
+<BorderPane fx:controller="com.example.airlinereservationsystem.controllers.DashboardController"
+           xmlns:fx="http://javafx.com/fxml">
+    
+    <!-- Menu Bar -->
+    <top>
+        <MenuBar fx:id="menuBar">
+            <Menu text="File">
+                <MenuItem text="New Reservation" onAction="#onNewReservation"/>
+                <MenuItem text="View Flights" onAction="#onViewFlights"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Exit" onAction="#onExit"/>
+            </Menu>
+            <Menu text="Manage">
+                <MenuItem text="Reservations" onAction="#onManageReservations"/>
+                <MenuItem text="Cancellations" onAction="#onManageCancellations"/>
+            </Menu>
+            <Menu text="Help">
+                <MenuItem text="About" onAction="#onAbout"/>
+            </Menu>
+        </MenuBar>
+    </top>
+    
+    <!-- Main Content -->
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <!-- Welcome Section -->
+            <HBox spacing="10" alignment="CENTER">
+                <Label fx:id="welcomeLabel" text="Airline Reservation System" 
+                       style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </HBox>
+            
+            <!-- Progress Indicators Section -->
+            <VBox spacing="10">
+                <Label text="System Status:" style="-fx-font-weight: bold;"/>
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Database Connection:"/>
+                        <ProgressBar fx:id="dbProgressBar" prefWidth="200"/>
+                    </VBox>
+                    <VBox spacing="5">
+                        <Label text="Flight Loading:"/>
+                        <ProgressIndicator fx:id="flightProgressIndicator" prefWidth="30" prefHeight="30"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+            
+            <!-- Action Buttons with Effects -->
+            <HBox spacing="15" alignment="CENTER">
+                <Button fx:id="reserveButton" text="Make Reservation" 
+                        onAction="#onNewReservation" prefWidth="150" prefHeight="40"
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;">
+                    <effect>
+                        <DropShadow/>
+                    </effect>
+                </Button>
+                <Button fx:id="fadeButton" text="View Flights" 
+                        onAction="#onViewFlights" prefWidth="150" prefHeight="40"
+                        style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="Cancel Booking" 
+                        onAction="#onManageCancellations" prefWidth="150" prefHeight="40"
+                        style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold;">
+                    <effect>
+                        <DropShadow/>
+                    </effect>
+                </Button>
+            </HBox>
+            
+            <!-- ScrollPane with Pagination -->
+            <VBox spacing="10">
+                <Label text="Recent Bookings:" style="-fx-font-weight: bold;"/>
+                <ScrollPane fx:id="bookingsScrollPane" prefHeight="300" fitToWidth="true">
+                    <VBox fx:id="bookingsContainer" spacing="5">
+                        <padding>
+                            <Insets top="10" right="10" bottom="10" left="10"/>
+                        </padding>
+                    </VBox>
+                </ScrollPane>
+                
+                <!-- Pagination Controls -->
+                <HBox spacing="10" alignment="CENTER">
+                    <Button fx:id="firstPageBtn" text="First" onAction="#onFirstPage"/>
+                    <Button fx:id="prevPageBtn" text="Previous" onAction="#onPreviousPage"/>
+                    <Label fx:id="pageLabel" text="Page 1 of 1"/>
+                    <Button fx:id="nextPageBtn" text="Next" onAction="#onNextPage"/>
+                    <Button fx:id="lastPageBtn" text="Last" onAction="#onLastPage"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+    
+    <!-- Status Bar -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #f0f0f0; -fx-padding: 5;">
+            <Label fx:id="statusLabel" text="Ready"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="connectionLabel" text="Database: Connected"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>
