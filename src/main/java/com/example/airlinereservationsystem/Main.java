@@ -10,22 +10,26 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class Main extends Application {
-    private static final Logger LOGGER = Logger.getLogger(Main.class.getName());
+    static final Logger LOGGER = Logger.getLogger(Main.class.getName());
     
     @Override
     public void start(Stage stage) {
         try {
-            // Create tables automatically with exception handling
-            DatabaseConnection.setupDatabase();
-            LOGGER.info("Database setup completed successfully");
+            // Setup database (with fallback support)
+            try {
+                DatabaseConnection.setupDatabase();
+                LOGGER.info("Database setup completed successfully");
+            } catch (Exception dbError) {
+                LOGGER.log(Level.WARNING, "Database setup failed, continuing in demo mode", dbError);
+            }
 
-            // Load the dashboard directly (skip login for demo)
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/airlinereservationsystem/dashboard.fxml"));
-            Scene scene = new Scene(loader.load(), 1000, 700);
+            // Load the login screen first
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/airlinereservationsystem/login.fxml"));
+            Scene scene = new Scene(loader.load(), 500, 700);
             
-            stage.setTitle("Airline Reservation System - BIOP2210");
+            stage.setTitle("✈️ Airline System - Login");
             stage.setScene(scene);
-            stage.setResizable(true);
+            stage.setResizable(false);
             stage.show();
             
             LOGGER.info("Application started successfully");
@@ -33,7 +37,6 @@ public class Main extends Application {
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Failed to start application", e);
             showErrorDialog("Application Error", "Failed to start the application: " + e.getMessage());
-            System.exit(1);
         }
     }
     
